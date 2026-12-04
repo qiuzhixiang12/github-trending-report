@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 本月 Trending 中文解读 · 复刻报告</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#2b3240;
+    --tx:#e6edf3; --tx2:#a9b4c2; --tx3:#7d8899;
+    --accent:#f85149; --accent2:#ff9f43; --green:#3fb950; --blue:#58a6ff; --purple:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 24px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:36px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--accent2);
+    border:1px solid var(--accent2);border-radius:20px;padding:3px 12px;margin-bottom:16px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 12px;font-weight:750}
+  .sub{color:var(--tx2);font-size:15px;max-width:760px}
+  .meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--tx3)}
+  .meta b{color:var(--tx2);font-weight:600}
+  h2{font-size:21px;margin:44px 0 8px;padding-left:12px;border-left:3px solid var(--accent)}
+  .lead{color:var(--tx2);margin:0 0 20px;font-size:14px}
+  .note{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.3);
+    border-radius:10px;padding:12px 16px;color:var(--tx2);font-size:13px;margin:14px 0 22px}
+  table{width:100%;border-collapse:collapse;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+  th{background:var(--panel2);color:var(--tx2);text-align:left;font-weight:600;
+    padding:12px 14px;white-space:nowrap;font-size:12.5px;letter-spacing:.3px}
+  td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .rank{color:var(--tx3);font-variant-numeric:tabular-nums;width:30px}
+  .repo{color:var(--blue);font-weight:650;word-break:break-word;text-decoration:none}
+  .repo:hover{text-decoration:underline}
+  .desc{color:var(--tx2);font-size:12.5px;margin-top:5px;line-height:1.55}
+  .lang{display:inline-flex;align-items:center;gap:5px;color:var(--tx2);white-space:nowrap;font-size:12px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .up{color:var(--accent);font-weight:700}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;
+    background:rgba(88,166,255,.12);color:var(--blue);border:1px solid rgba(88,166,255,.25);margin:2px 4px 2px 0}
+  .tag.s{background:rgba(188,140,255,.12);color:var(--purple);border-color:rgba(188,140,255,.25)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .card h3{margin:0 0 10px;font-size:16px;color:var(--tx)}
+  .card p{color:var(--tx2);font-size:13.5px;margin:0 0 10px}
+  .card ul{margin:8px 0 0;padding-left:18px;color:var(--tx2);font-size:13.5px}
+  .card li{margin-bottom:5px}
+  .shot{width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0 4px;display:block}
+  .cap{font-size:12px;color:var(--tx3);margin:4px 0 20px;text-align:center}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;
+    padding:1px 6px;color:var(--accent2);font-size:12.5px;font-family:"SF Mono",Consolas,monospace}
+  .cmd{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;
+    color:var(--tx2);font-size:13.5px;margin:10px 0}
+  .cmd b{color:var(--green)}
+  footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:var(--tx3);font-size:12.5px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:24px}.wrap{padding:32px 16px 60px}
+    table{font-size:12px}th,td{padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="kicker">复刻 · 实操报告</span>
+  <h1>GitHub 本月 Trending 中文解读</h1>
+  <p class="sub">照着「洋洋-AI智能体」那篇教程的流程，用无头浏览器实际跑了一遍：打开 Trending → 切到 This month → 读榜单 → 点进仓库看 README → 截图整理。下面是这一趟的完整产物。</p>
+  <div class="meta">
+    <span><b>抓取时间</b> 2026-12-04 13:28</span>
+    <span><b>榜单范围</b> This month（本月）</span>
+    <span><b>工具</b> 无头浏览器（agent-browser）</span>
+    <span><b>项目数</b> 20 个</span>
+  </div>
+</header>
+
+<div class="note">⚠️ 榜单数字是页面当天快照，随时在变——同一分钟前后两次抓取，star 数就已经有几位数的浮动（比如 t3code 从 88,705 跳到 88,710）。没有逐条核实来源的项目按「仅作参考」处理，不当定论。</div>
+
+<h2>一、本月热榜现场</h2>
+<p class="lead">无头浏览器打开 <code>github.com/trending?since=monthly</code> 后截取的页面，时间范围已切到 This month。</p>
+<img class="shot" src="shot-trending.png" alt="GitHub 本月 Trending 页面截图">
+<p class="cap">↑ 无头浏览器实际截图：本月 Trending 榜单页</p>
+
+<h2>二、榜单速览（中文解读）</h2>
+<p class="lead">按页面顺序列出，「本月新增」是本月的 star 增量。这个月的主旋律非常集中：<span class="tag">AI Agent Skills</span><span class="tag s">编码智能体工具</span>——20 个项目里一大半是给 Claude Code / Codex / Cursor 写的技能包或配套工具。</p>
+
+<table>
+<thead><tr>
+  <th class="rank">#</th><th>项目 / 简介</th><th>语言</th><th class="num">Star 总数</th><th class="num">本月新增</th>
+</tr></thead>
+<tbody>
+<tr><td class="rank">1</td><td><a class="repo" href="https://github.com/Nutlope/hallmark">Nutlope / hallmark</a><div class="desc">「反 AI 味」设计技能，给 Claude Code、Cursor、Codex 用。50 套主题 + 真实浏览器里做检查，专治一眼假的 AI 网页。</div></td><td><span class="lang"><span class="dot" style="background:#563d7c"></span>CSS</span></td><td class="num">66,357</td><td class="num up">+19,701</td></tr>
+<tr><td class="rank">2</td><td><a class="repo" href="https://github.com/cloudflare/security-audit-skill">cloudflare / security-audit-skill</a><div class="desc">Cloudflare 出的编码智能体技能：多阶段安全审计，产出经过独立验证、机器可读的发现结果。</div></td><td><span class="lang"><span class="dot" style="background:#f1e05a"></span>JavaScript</span></td><td class="num">82,107</td><td class="num up">+24,416</td></tr>
+<tr><td class="rank">3</td><td><a class="repo" href="https://github.com/milind-soni/OpenMausBot">milind-soni / OpenMausBot</a><div class="desc">开源的 Grok Bot 替代品，带一个机器人可以直接用的虚拟机。</div></td><td><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></td><td class="num">30,371</td><td class="num up">+18,938</td></tr>
+<tr><td class="rank">4</td><td><a class="repo" href="https://github.com/pingdotgg/t3code">pingdotgg / t3code</a><div class="desc">从任意电脑或手机远程控制 Claude Code、Codex 等工具——本月涨得最猛的一个。</div></td><td><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></td><td class="num">88,710</td><td class="num up">+45,414</td></tr>
+<tr><td class="rank">5</td><td><a class="repo" href="https://github.com/anthropics/skills">anthropics / skills</a><div class="desc">Anthropic 官方的 Agent Skills 公共仓库。总 star 最高，Agent Skills 这个生态的「源头」。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">204,119</td><td class="num up">+17,590</td></tr>
+<tr><td class="rank">6</td><td><a class="repo" href="https://github.com/thedotmack/claude-mem">thedotmack / claude-mem</a><div class="desc">给智能体跨会话「续记忆」：抓下会话里做的一切、用 AI 压缩、再把相关上下文注回未来会话。兼容一大票工具。</div></td><td><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></td><td class="num">121,654</td><td class="num up">+10,766</td></tr>
+<tr><td class="rank">7</td><td><a class="repo" href="https://github.com/Jakeschincariol/instagram-agent-skill">Jakeschincariol / instagram-agent-skill</a><div class="desc">13 个运营 Instagram 账号的 Claude 技能：Reels、爆款调研、文案检查、去 AI 味。免费 MIT。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">11,857</td><td class="num up">+6,997</td></tr>
+<tr><td class="rank">8</td><td><a class="repo" href="https://github.com/backnotprop/plannotator">backnotprop / plannotator</a><div class="desc">一个让你始终掌控智能体的工作区：规划、标注、审代码、分享给团队，一键把反馈发回智能体。</div></td><td><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></td><td class="num">16,393</td><td class="num up">+6,555</td></tr>
+<tr><td class="rank">9</td><td><a class="repo" href="https://github.com/Ebony-Vinyl/dsh-our-free-model">Ebony-Vinyl / dsh-our-free-model</a><div class="desc">中文项目：在 dsh 里装这个插件，免登录、免 API Key 用 DeepSeek V4.1 Flash、Kimi K3 等前沿模型，声称不限量。</div></td><td><span class="lang"><span class="dot" style="background:#f1e05a"></span>JavaScript</span></td><td class="num">93,794</td><td class="num up">+37,714</td></tr>
+<tr><td class="rank">10</td><td><a class="repo" href="https://github.com/HKUDS/DeepTutor">HKUDS / DeepTutor</a><div class="desc">港大出的「终身个性化辅导」系统。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">65,473</td><td class="num up">+11,071</td></tr>
+<tr><td class="rank">11</td><td><a class="repo" href="https://github.com/yetone/magpie">yetone / magpie</a><div class="desc">把你付费的各家计划（Claude、ChatGPT、Copilot、GLM、Kimi…）池化起来，在任意智能体里用，一个用完自动接下一个。</div></td><td><span class="lang"><span class="dot" style="background:#00ADD8"></span>Go</span></td><td class="num">45,443</td><td class="num up">+16,764</td></tr>
+<tr><td class="rank">12</td><td><a class="repo" href="https://github.com/pbakaus/impeccable">pbakaus / impeccable</a><div class="desc">给编码智能体的「设计词汇表」：指导打磨风格、审查、上线前抓出 AI 味。</div></td><td><span class="lang"><span class="dot" style="background:#dea584"></span>Rust</span></td><td class="num">121,661</td><td class="num up">+20,719</td></tr>
+<tr><td class="rank">13</td><td><a class="repo" href="https://github.com/Jakeschincariol/replica-skill">Jakeschincariol / replica-skill</a><div class="desc">11 个免费 Claude 技能，克隆任意应用：逆向 → 重建 → 找 bug → 修掉用户吐槽点。MIT。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">11,430</td><td class="num up">+4,073</td></tr>
+<tr><td class="rank">14</td><td><a class="repo" href="https://github.com/sherlock-project/sherlock">sherlock-project / sherlock</a><div class="desc">按用户名在全网社交平台搜账号，老牌 OSINT 工具。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">120,840</td><td class="num up">+25,668</td></tr>
+<tr><td class="rank">15</td><td><a class="repo" href="https://github.com/AgriciDaniel/claude-seo">AgriciDaniel / claude-seo</a><div class="desc">通用 SEO 技能：29 个子技能 + 20 个子智能体，覆盖技术 SEO、E-E-A-T、schema、GEO/AEO 等。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">34,547</td><td class="num up">+8,402</td></tr>
+<tr><td class="rank">16</td><td><a class="repo" href="https://github.com/google-labs-code/stitch-skills">google-labs-code / stitch-skills</a><div class="desc">配合 Stitch MCP server 的 Agent Skills 库，遵循开放标准，兼容多家编码智能体。</div></td><td><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></td><td class="num">16,225</td><td class="num up">+7,398</td></tr>
+<tr><td class="rank">17</td><td><a class="repo" href="https://github.com/heygen-com/hyperframes">heygen-com / hyperframes</a><div class="desc">HeyGen 出的开源 AI 视频编辑器：写 HTML，渲染成 MP4。</div></td><td><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></td><td class="num">95,479</td><td class="num up">+17,495</td></tr>
+<tr><td class="rank">18</td><td><a class="repo" href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls / Claude-BugHunter</a><div class="desc">找 bug / 外部红队的技能包：85 个技能、16 个斜杠命令、681 个漏洞报告模式。本月涨 2.9 万。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">34,667</td><td class="num up">+28,887</td></tr>
+<tr><td class="rank">19</td><td><a class="repo" href="https://github.com/kajisho5/ffmpeg-skill">kajisho5 / ffmpeg-skill</a><div class="desc">给编码智能体的本地视频编辑器：41 个 FFmpeg 工具 + MCP server，无需云端和 API Key。</div></td><td><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></td><td class="num">14,068</td><td class="num up">+9,538</td></tr>
+<tr><td class="rank">20</td><td><a class="repo" href="https://github.com/vercel-labs/agent-browser">vercel-labs / agent-browser</a><div class="desc">给 AI 智能体用的浏览器自动化 CLI——这次抓榜用的就是它。</div></td><td><span class="lang"><span class="dot" style="background:#dea584"></span>Rust</span></td><td class="num">55,377</td><td class="num up">+10,103</td></tr>
+</tbody>
+</table>
+
+<h2>三、点进仓库：白话解读一个</h2>
+<p class="lead">博主教程里用 <code>ossu/computer-science</code> 举例。照着做，点进去读 README，把它讲成大白话：</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>OSSU 到底是个啥？</h3>
+    <p>全称 Open Source Society University。它把哈佛、MIT、普林斯顿等学校的公开课，按计算机本科的课程顺序排成一条自学路线——不是职业速成班，是想要系统、完整 CS 基础的人用的。</p>
+    <p>课程都是世界级的，但按几条标准挑过：开放注册、定期开课（最好能自定进度）、教学质量高、符合 CS 2013 本科课程标准。没有合适课程时用书补。</p>
+    <ul>
+      <li>总耗时：约 2 年（每周 20 小时）</li>
+      <li>费用：几乎全免费，个别课 graded 要交钱，Coursera/edX 有助学金</li>
+      <li>形式：可自学也可组队，顺序可自定</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>目录怎么分？从哪开始？</h3>
+    <p>四段式结构，一眼看懂：</p>
+    <ul>
+      <li><b>Intro CS</b>：试水，看你适不适合 CS</li>
+      <li><b>Core CS</b>：前三年必修主干——编程、数学、工具、系统、理论、安全、应用、伦理</li>
+      <li><b>Advanced CS</b>：最后一年按兴趣选方向</li>
+      <li><b>Final Project</b>：做一个项目收尾，全球同伴互评</li>
+    </ul>
+    <p>新手第一步：从 Intro CS 的 <code>Introduction to Computer Science and Programming using Python</code> 开始——14 周、每周 6–10 小时、只需高中代数基础。想先补工具就配一门 MIT 的 <code>The Missing Semester of Your CS Education</code>（2 周）。</p>
+  </div>
+</div>
+
+<h2>四、榜单第一是什么来头？</h2>
+<p class="lead">既然榜首是 hallmark，顺手也把它的 README 读了、页面截了。</p>
+<img class="shot" src="shot-hallmark.png" alt="hallmark 仓库页面截图">
+<p class="cap">↑ 无头浏览器实际截图：Nutlope/hallmark 仓库页</p>
+<div class="card">
+  <h3>hallmark · 让 AI 生成的网页「不像 AI 生成的」</h3>
+  <p>Together AI 做的设计技能，给 Claude Code / Codex / Cursor / OpenCode 用。做法是设一条硬底线，然后让设计自己发挥：从 50 套主题里发三套，按「访客来这里要干啥」来搭页面，再在真实浏览器里对照一堆「一眼假」的特征做检查——每个标题上方的小眉题、字距拉开的标签、标题里染色的那个词、满屏空卡片、没撑满屏幕的首屏、每页结尾的邮件订阅框、点了没反应的表单。最后再请一个全新上下文的审查员把关。</p>
+  <p>检查分三档：<b>Floor</b>（对比度、焦点、减少动效、别编造事实、手机布局不能崩——绝不发布）、<b>Reflex</b>（模型的默认坏习惯，有理由时可以记录后放行）、<b>Finish</b>（工艺细节，不阻塞发布）。</p>
+  <p>v2 新增：50 套主题、按页面目的来设计、自定义设计、指向真实 URL/开发服务器自动截图、755 张开放授权真实照片，以及 <code>/hallmark redesign &lt;path&gt;</code>（改版保留内容）和 <code>/hallmark audit &lt;path&gt;</code>（只报告不改）。许可证 MIT。</p>
+</div>
+
+<h2>五、这一趟跑下来，你可以直接用的指令</h2>
+<p class="lead">复刻时把这几句话发给 WorkBuddy 就行（博主的原文思路，按这次实操整理）：</p>
+<div class="cmd"><b>① 逛榜单：</b>控制我的浏览器，打开 GitHub 的 Trending 页面，把时间范围切到 This month，看看最近一个月哪些项目比较火。把前几个项目的名字、简介、收藏数整理一下，用中文说说它们分别是干什么的。</div>
+<div class="cmd"><b>② 收窄范围：</b>只留跟学习资料有关的。</div>
+<div class="cmd"><b>③ 读仓库：</b>https://github.com/ossu/computer-science 这个仓库是干什么的？用大白话讲讲，顺便说下我该从哪一部分开始看，别照搬 README。</div>
+<div class="cmd"><b>④ 下载：</b>把这个仓库 clone 到我的工作空间。</div>
+
+<footer>
+  本报告由 WorkBuddy 用无头浏览器实操生成 · 数据来源 GitHub Trending（This month）· 快照时间 2026-12-04 13:28 · 榜单数字为页面即时值，仅供参考。<br>
+  边界提醒：登录、验证码、授权环节请自己过一遍；别人的仓库按 LICENSE 来；学哪一门、拿资料做什么，自己拿主意。
+</footer>
+
+</div>
+</body>
+</html>
